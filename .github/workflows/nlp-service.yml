@@ -1,0 +1,49 @@
+name: nlp-service-ci
+
+on:
+  push:
+    paths:
+      - "services/nlp-service/**"
+      - ".github/workflows/nlp-service.yml"
+  pull_request:
+    paths:
+      - "services/nlp-service/**"
+      - ".github/workflows/nlp-service.yml"
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    env:
+      REGISTRY: ${{ secrets.REGISTRY }}
+      IMAGE_NAME: ${{ secrets.REGISTRY }}/nlp-service:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r services/nlp-service/requirements.txt
+          pip install ruff
+      - name: Lint
+        run: ruff services/nlp-service
+      - name: Unit tests
+        run: pytest services/nlp-service/tests
+      - name: Build image
+        run: docker build -t $IMAGE_NAME -f services/nlp-service/Dockerfile services/nlp-service
+      - name: Trivy scan
+        uses: aquasecurity/trivy-action@0.20.0
+        with:
+          image-ref: ${{ env.IMAGE_NAME }}
+          format: table
+          exit-code: "0"
+      - name: Docker login
+        run: echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login ${{ secrets.REGISTRY }} -u "${{ secrets.REGISTRY_USER }}" --password-stdin
+      - name: Push image
+        run: docker push $IMAGE_NAME
+      - name: Deploy
+        run: |
+          mkdir -p $HOME/.kube
+          echo "${{ secrets.KUBE_CONFIG }}" | base64 --decode > $HOME/.kube/config
+          kubectl apply -f k8s/nlp

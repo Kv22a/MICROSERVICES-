@@ -1,0 +1,25 @@
+.hint {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: rgba(41, 50, 70, 0.6);
+  border: 1px solid var(--border);
+}
+
+.label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.path {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.types {
+  font-size: 0.85rem;
+  color: var(--muted);
+}

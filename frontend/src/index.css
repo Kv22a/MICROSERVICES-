@@ -1,0 +1,44 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --bg: #0f121a;
+  --bg-alt: #171c27;
+  --surface: #1f2633;
+  --surface-strong: #293246;
+  --text: #eef2ff;
+  --muted: #a8b2c7;
+  --accent: #f2c94c;
+  --accent-strong: #f2994a;
+  --success: #2ecc71;
+  --warning: #f2994a;
+  --danger: #eb5757;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 18px 35px rgba(4, 7, 12, 0.4);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1f2733 0%, #0f121a 60%);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code,
+pre {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+}
+
+button {
+  font-family: inherit;
+}

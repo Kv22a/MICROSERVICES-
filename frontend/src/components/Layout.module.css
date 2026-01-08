@@ -1,0 +1,37 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.5rem 6vw 1.5rem;
+}
+
+.brand h1 {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  letter-spacing: 0.02em;
+}
+
+.kicker {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+}
+
+.main {
+  flex: 1;
+  padding: 0 6vw 4rem;
+}
+
+.footer {
+  padding: 1.5rem 6vw 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

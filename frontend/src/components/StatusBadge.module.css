@@ -1,0 +1,20 @@
+.badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid transparent;
+}
+
+.ok {
+  background: rgba(46, 204, 113, 0.2);
+  color: var(--success);
+  border-color: rgba(46, 204, 113, 0.4);
+}
+
+.warn {
+  background: rgba(242, 153, 74, 0.2);
+  color: var(--warning);
+  border-color: rgba(242, 153, 74, 0.4);
+}
